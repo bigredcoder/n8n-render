@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --warning: 38 92% 50%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 6% 7%;
+    --card-foreground: 0 0% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 11%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 11%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 4% 13%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 73% 56%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 160 70% 45%;
+    --warning: 38 92% 55%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::selection {
+    @apply bg-primary/30;
+  }
+}
+
+@layer components {
+  .prose-spai {
+    @apply max-w-none text-foreground;
+  }
+  .prose-spai h2 {
+    @apply mt-12 text-2xl font-semibold tracking-tight;
+  }
+  .prose-spai h3 {
+    @apply mt-8 text-xl font-semibold tracking-tight;
+  }
+  .prose-spai p {
+    @apply mt-4 leading-relaxed text-muted-foreground;
+  }
+  .prose-spai ul {
+    @apply mt-4 list-disc space-y-2 pl-6 text-muted-foreground;
+  }
+  .prose-spai a {
+    @apply text-primary underline underline-offset-4;
+  }
+
+  .metric {
+    @apply font-mono text-3xl font-semibold tracking-tight md:text-4xl;
+  }
+}
